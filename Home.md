@@ -6,7 +6,8 @@ Why is it ensured that ServiceTimeQ* pops the right job?
 ServiceTimeQ*  is a First Come First Serve Queue. What comes first queues ahead of what comes later. Hence what comes first leaves first and what comes later leaves later(after first). This means that:  
     * Job i can depart/leave only after Job i-1 departs/leaves  
     * Job i must depart/leave only after Job i+1 departs/leaves  
-Therefore Jobs*(which is also a FCFS Queue) must be aligned with ServiceTime*. That is, when Job i leaves through processDeparture*, the job dequeued(popped) by ServiceTime* is also Job i.
+Therefore Jobs*(which is also a FCFS Queue) must be aligned with ServiceTimeQ*. That is, when Job i leaves through processDeparture*, the job dequeued(popped) by ServiceTimeQ* is also Job i.  
+Remember, both serviceTimeQ* and Jobs* are driven by the same event, a process arrival. This means that when a process arrives, it 
 
 ### PS: What comes first leaves first, what comes later (after first) queues after first  
 
